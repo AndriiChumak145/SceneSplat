@@ -91,6 +91,7 @@ class LangPretrainer(nn.Module):
             and chunk_size > 0
             and input_dict["coord"].shape[0] > chunk_size
         ):
+            chunk_size = chunk_size // 2
             return self._chunked_forward(input_dict, chunk_size)
         point = Point(input_dict)
         point_feat = self.backbone(point)

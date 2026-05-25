@@ -1,0 +1,21 @@
+{
+  "name": "SceneSplat",
+  "image": "scenesplat_env:latest",
+  "workspaceFolder": "/workspace/SceneSplat",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/SceneSplat,type=bind,consistency=cached",
+  "mounts": [
+    "source=${localWorkspaceFolder}/../data,target=/workspace/data,type=bind,consistency=cached"
+  ],
+  "runArgs": [
+    "--gpus=all",
+    "--ipc=host"
+  ],
+  "postCreateCommand": "pip install -e ./libs/pointops --no-build-isolation && pip install -e ./libs/pointgroup_ops --no-build-isolation",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}

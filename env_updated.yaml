@@ -1,0 +1,47 @@
+name: scene_splat
+channels:
+  - nvidia
+  - conda-forge
+  - defaults
+variables:
+  # Bake the safety variables directly into the Conda environment
+  TORCH_CUDA_ARCH_LIST: "12.0"
+  FORCE_CUDA: "1"
+dependencies:
+  - python=3.10
+  - cuda-toolkit=12.8.0
+  - gcc=13.2
+  - gxx=13.2
+  - ninja
+  - numba=0.61.2
+  - h5py
+  - pyyaml
+  - tensorboard
+  - tensorboardx
+  - wandb
+  - yapf
+  - addict
+  - einops=0.8.1
+  - scipy=1.15.2
+  - plyfile=1.1
+  - termcolor
+  - timm
+  - ftfy
+  - regex
+  - tqdm
+  - matplotlib=3.10.3
+  - black
+  - open3d=0.19.0
+  - sharedarray=3.2.4
+  - pip
+  - pip:
+    # 1. Force the PyTorch 12.8 Nightly for Blackwell support
+    - --extra-index-url https://download.pytorch.org/whl/nightly/cu128
+    - torch
+    - torchvision
+    - torchaudio
+    # 2. Add the missing geometric library
+    - torch-geometric
+    - transformers==4.50.1
+    - spconv-cu124
+    - git+https://github.com/openai/CLIP.git
